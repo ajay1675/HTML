@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="total"></span></h3>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+let output = "";
+
+cart.forEach(item=>{
+    total += item.price;
+    output += `<p>${item.name} - ₹${item.price}</p>`;
+});
+
+document.getElementById("cartItems").innerHTML = output;
+document.getElementById("total").innerText = total;
+</script>
+
+</body>
+</html>

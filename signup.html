@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Signup</h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+    <button onclick="signup()">Register</button>
+</div>
+
+<script>
+function signup(){
+    let name = name.value;
+    let email = email.value;
+    let pass = password.value;
+    let confirmPass = confirm.value;
+
+    if(pass !== confirmPass){
+        alert("Passwords do not match");
+        return;
+    }
+
+    let user = {name, email, pass};
+    localStorage.setItem(email, JSON.stringify(user));
+    alert("Signup Successful!");
+    window.location="login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Products</h2>
+    <div id="productList"></div>
+</div>
+
+<script>
+let products = [
+    {id:1, name:"Apple", price:100},
+    {id:2, name:"Carrot", price:60},
+    {id:3, name:"Turmeric", price:200},
+    {id:4, name:"Millet", price:150}
+];
+
+function displayProducts(){
+    let container = document.getElementById("productList");
+    products.forEach(p=>{
+        container.innerHTML += `
+        <div class="card">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>`;
+    });
+}
+displayProducts();
+
+function addToCart(id){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let product = products.find(p=>p.id===id);
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to Cart");
+}
+</script>
+
+</body>
+</html>
